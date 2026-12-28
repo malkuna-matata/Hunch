@@ -57,7 +57,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr)
 <main id="home">
 <header class="wrap top"><h1>Hunch</h1><div><p><em>An educational game about how medicines are discovered and tested.</em></p><p>These are real medicines with their names hidden. Open the clues, predict how each one turned out, then see the true story.</p></div><div class="side"><div id="prog"></div><button type="button" data-notes>Notebook</button></div></header>
 <div class="cases" id="cases"></div>
-<div class="wrap extra"><section id="compare" hidden></section><p id="resetbox"></p><p class="note">Hunch is for learning. It isn’t medical advice.</p></div>
+<div class="wrap extra"><section id="compare" hidden></section><p id="resetbox"></p><p class="note">Hunch is for learning. It is not medical advice.<br>Created by Malkah Shriki</p></div>
 </main>
 <style>
 #game{background:var(--field);min-height:100vh}
@@ -412,7 +412,7 @@ function reveal2(c){
  ${c.follow?`<section class="panel wide"><h2>${c.follow.h}</h2><p>${c.follow.lead}</p><ol class="trail">${c.follow.steps.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><p><b>${c.follow.end}</b></p></section>`:''}
  <section class="panel wide"><h2>Where the story turned</h2>${stageMap(seen(c,s),c.turn)}<p>${c.turnText}</p></section>
  ${left.length?`<section class="panel"><h2>Clues you skipped</h2><div class="asks" style="margin:0">${left.map(x=>`<div class="ask" data-c="${x.id}"><button type="button" aria-expanded="false"><span>${x.q}</span></button><div class="body" hidden></div></div>`).join('')}</div></section>`:''}
- <section class="panel"><h2>Check it yourself</h2><p>The facts come from the studies below. The questions and drawings are simplified for this game. It isn’t medical advice.</p><details><summary>Sources</summary><ul>${c.src.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul></details><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="go" data-next>${C.some(x=>!st[x.id].done)?'Next medicine':'Home'}</button><button type="button" data-again>Play this one again</button></div></section></div></div>`}
+ <section class="panel"><h2>Check it yourself</h2><p>The facts come from the studies below. The questions and drawings are simplified for this game. It is not medical advice.</p><details><summary>Sources</summary><ul>${c.src.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul></details><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="go" data-next>${C.some(x=>!st[x.id].done)?'Next medicine':'Home'}</button><button type="button" data-again>Play this one again</button></div></section></div></div>`}
 let quiz=0;
 function notebook(){
  const met=C.filter(c=>st[c.id].q),all=C.every(c=>st[c.id].done),w=[...new Map(C.flatMap(c=>c.clues.filter(x=>x.w&&st[c.id].open.includes(x.id)).map(x=>[x.w[0],x.w]))).values()];
@@ -501,7 +501,7 @@ function reveal(c){
  <section class="panel"><h2>Why it went this way</h2><p>${c.why}</p><p><b>The twist.</b> ${c.twist}</p><p class="term">${c.limit}</p></section>
  ${c.follow?`<section class="panel wide"><h2>${c.follow.h}</h2><p>${c.follow.lead}</p><ol class="trail">${c.follow.steps.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><p><b>${c.follow.end}</b></p></section>`:''}
  ${left.length?`<section class="panel"><h2>Clues you skipped</h2><div class="asks" style="margin:0">${left.map(x=>`<div class="ask" data-c="${x.id}"><button type="button" aria-expanded="false"><span>${x.q}</span></button><div class="body" hidden></div></div>`).join('')}</div></section>`:''}
- <section class="panel"><h2>Check it yourself</h2><p>The facts come from the studies below. The questions, the drawings and “mattered most” are simplified for this game. It isn’t medical advice.</p><details><summary>Sources</summary><ul>${c.src.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul></details><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="go" data-next>${C.some(x=>!st[x.id].done)?'Next medicine':'Home'}</button><button type="button" data-again>Play this one again</button></div></section></div></div>`;
+ <section class="panel"><h2>Check it yourself</h2><p>The facts come from the studies below. The questions, the drawings and “mattered most” are simplified for this game. It is not medical advice.</p><details><summary>Sources</summary><ul>${c.src.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul></details><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="go" data-next>${C.some(x=>!st[x.id].done)?'Next medicine':'Home'}</button><button type="button" data-again>Play this one again</button></div></section></div></div>`;
 }
 function show(){const k=location.hash.slice(1),c=by(k),nb=k==='notebook';$('#home').hidden=!!c||nb;$('#game').hidden=!c;$('#notes').hidden=!nb;$('#notes').innerHTML='';if(c)game(c);else if(nb){cur=null;notebook()}else{cur=null;home()}scrollTo(0,0)}
 const nav=id=>{if(location.hash.slice(1)===id)show();else location.hash=id};
